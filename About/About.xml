@@ -1,24 +1,51 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
-	<name>Deterioration Rate Configuration</name>
-	<author>Zezz</author>
-	<packageId>Zezz.detrate</packageId>
-	<supportedVersions>
-		<li>1.7</li>
-	</supportedVersions>
-	<modDependencies>
-		<li>
-			<packageId>brrainz.harmony</packageId>
-			<displayName>Harmony</displayName>
-			<steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
-			<downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
-		</li>
-	</modDependencies>
-	<loadAfter>
-		<li>Ludeon.RimWorld</li>
-		<li>brrainz.harmony</li>
-	</loadAfter>
-	<description>from https://steamcommunity.com/sharedfiles/filedetails/?id=2572281131
+  <name>Deterioration Rate Configuration</name>
+  <author>Zezz</author>
+  <packageId>Zezz.detrate</packageId>
+  <url>https://github.com/RimWorldLilly/Deterioration-Rate-Configuration</url>
+  <supportedVersions><li>1.7</li></supportedVersions>
+  <modDependencies>
+    <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl><downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl></li>
+  </modDependencies>
+  <loadAfter><li>Ludeon.RimWorld</li><li>brrainz.harmony</li></loadAfter>
+  <description>[한국어]
+야외·지붕이 없는 장소 등에 놓인 물체의 환경 열화 속도를 조정하는 RimWorld 1.7용 모드입니다. 바닐라의 환경 열화율 계산 결과에 사용자가 지정한 배율을 곱해, 물체가 원래 열화되는 조건은 유지하면서 진행 속도만 조절합니다.
 
-Adjust the deterioration rate for items that are left outdoors, unroofed, etc.</description>
-<modVersion>1.0</modVersion></ModMetaData>
+[설정]
+• 옵션 > 모드 설정 > Deterioration Rate Configuration에서 열화율 배율을 설정합니다.
+• 슬라이더 범위는 0~10배입니다.
+• 기본값 1.0배는 바닐라 열화 속도 그대로입니다.
+• 0배는 환경 열화 계산 결과를 0으로 만들어 환경 노출에 의한 열화를 중지합니다.
+• 0.5배는 바닐라의 절반, 2배는 두 배 속도로 열화되도록 합니다.
+• 설정값은 게임 설정에 저장되어 다음 실행에도 유지됩니다.
+
+[작동 방식과 적용 범위]
+• Harmony Postfix가 SteadyEnvironmentEffects.FinalDeteriorationRate의 최종 반환값에 설정 배율을 곱합니다.
+• 바닐라가 계산한 비·눈·야외/무지붕 노출 등의 열화 조건과 원래 결과를 먼저 계산한 다음 배율을 적용합니다.
+• 환경 열화 계산을 사용하는 대상에 적용되며, 전투 피해·폭발·화재 등 다른 직접 피해 시스템의 피해량을 조정하는 모드는 아닙니다.
+• 원본 모드의 출처: https://steamcommunity.com/sharedfiles/filedetails/?id=2572281131
+
+[의존성]
+• Harmony가 필요합니다.
+
+[English]
+Adjusts the environmental deterioration rate for Things exposed outdoors or in other conditions where vanilla deterioration applies. The mod multiplies the final vanilla deterioration-rate result by a configurable factor, preserving the game's original eligibility checks.
+
+[Settings]
+Open Options > Mod Settings > Deterioration Rate Configuration.
+• Slider range: 0x to 10x.
+• Default: 1.0x, which preserves vanilla deterioration speed.
+• 0x stops deterioration calculated through this environmental rate.
+• 0.5x applies half the vanilla rate; 2x applies twice the rate.
+• The setting is saved in the game's mod settings.
+
+[Implementation and scope]
+A Harmony Postfix multiplies the result of SteadyEnvironmentEffects.FinalDeteriorationRate by the selected factor. Vanilla environmental exposure checks are still performed before the multiplier is applied. This is not a global damage modifier and does not change direct damage from combat, explosions, or fire.
+
+Original mod reference: https://steamcommunity.com/sharedfiles/filedetails/?id=2572281131
+Harmony is required.
+
+More details &amp; source code: https://github.com/RimWorldLilly/Deterioration-Rate-Configuration#readme</description>
+  <modVersion IgnoreIfNoMatchingField="True">1.0.5</modVersion>
+</ModMetaData>
