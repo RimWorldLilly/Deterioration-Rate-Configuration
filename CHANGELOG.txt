@@ -1,3 +1,6 @@
+v1.0.6
+- Update
+
 v1.0.5
 - [문서] About.xml 설명을 0~10배 설정, 바닐라 FinalDeteriorationRate 결과 배율, 직접 피해 미적용 및 원본 출처에 맞춰 한국어/영어로 상세화
 - [문서] README.md 신규 작성
